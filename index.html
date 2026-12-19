@@ -47,8 +47,8 @@
       "url": "https://github.io",
       "sameAs": [
         "https://www.youtube.com/@CHAN_YU-KI",
-        "https://www.instagram.com/chan__yu_ki",
-        "https://x.com/chan__yu_ki"
+        "https://instagram.com",
+        "https://x.com"
       ]
     },
     {
@@ -69,7 +69,7 @@
       margin: 0;
       padding: 32px 16px;
       font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
-      /* ▼ 背景画像を CHANYUKI.jpg に設定（画像がよく見えるように暗さのフィルターを少し弱めに調整しています） ▼ */
+      /* ▼ 背景画像を CHANYUKI.jpg（スペースなし）に設定 ▼ */
       background-image: linear-gradient(rgba(15, 30, 22, 0.45), rgba(15, 30, 22, 0.65)), url('CHANYUKI.jpg');
       background-size: cover;
       background-position: center;
@@ -84,7 +84,6 @@
       font-feature-settings: "palt";
     }
     .container {
-      /* 背景画像が透けて見えるように、白背景の透明度を少しだけ上げています（0.96 → 0.92） */
       background-color: rgba(255, 255, 255, 0.92);
       padding: 44px 36px;
       border-radius: 24px;
@@ -298,7 +297,6 @@
     @media (max-width: 600px) {
       body {
         padding: 16px 12px;
-        /* スマホで背景画像が拡大されすぎるのを防ぐ設定 */
         background-attachment: scroll;
       }
       .container {
@@ -343,7 +341,6 @@
         <span class="badge-new">NEW</span> 最新の動画
       </h2>
       <div class="video-wrapper">
-        <!-- ※ここに実際のYouTube埋め込みURL（https://youtube.com...）を設定してください -->
         <iframe src="https://youtube.com" title="チャンユーキ 最新の動画" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
       </div>
     </section>
@@ -354,8 +351,9 @@
       <div class="recommend-grid">
         <div class="video-card">
           <div class="video-wrapper">
-            <!-- ※ピックアップ動画①の埋め込みURLを設定してください -->
             <iframe src="https://youtube.com" title="チャンユーキ ピックアップ動画1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
           </div>
           <p class="video-caption">ピックアップ動画 ①</p>
         </div>
+        <div class="video-card">
+          <div class="video-wrapper">
