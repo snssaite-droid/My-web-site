@@ -12,7 +12,7 @@
   <meta property="og:title" content="チャンユーキ（CHAN_YUKI / CHAN_YU-KI）公式ホームページ">
   <meta property="og:description" content="YouTuber「チャンユーキ（CHAN_YUKI / CHAN_YU-KI）」の公式ホームページ。アウトドアや車中泊、釣り、地域VLOG、ビートボックスなどの動画を公開中！">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://github.io">
+  <meta property="og:url" content="https://snssaite-droid.github.io/My-web-site/">
   <meta property="og:site_name" content="チャンユーキ 公式ホームページ">
 
   <!-- ▼▼▼ Googleアナリティクス (GA4) 計測コード（測定ID: G-BQ67ZS4B96） ▼▼▼ -->
@@ -21,11 +21,8 @@
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-
-    // ページ閲覧（PV）・地域・デバイス・流入元などを自動記録
     gtag('config', 'G-BQ67ZS4B96');
 
-    // リンクやSNSボタンがクリックされた履歴を記録する関数
     function trackLinkClick(label) {
       gtag('event', 'button_click', {
         'event_category': 'outbound_link',
@@ -35,7 +32,7 @@
   </script>
   <!-- ▲▲▲ ここまで Googleアナリティクス (GA4) 計測コード ▲▲▲ -->
 
-  <!-- Google検索にチャンネル情報と公式サイト情報を正しく伝える設定（構造化データ） -->
+  <!-- Google検索用 構造化データ -->
   <script type="application/ld+json">
   [
     {
@@ -44,7 +41,7 @@
       "name": "チャンユーキ",
       "alternateName": ["CHAN_YUKI", "CHAN_YU-KI"],
       "description": "岩手・東北の地域情報、ドライブVLOG、釣り、キャンプ、車中泊、ビートボックスなどを配信するYouTuber",
-      "url": "https://github.io",
+      "url": "https://snssaite-droid.github.io/My-web-site/",
       "sameAs": [
         "https://www.youtube.com/@CHAN_YU-KI",
         "https://instagram.com",
@@ -56,7 +53,7 @@
       "@type": "WebSite",
       "name": "チャンユーキ 公式ホームページ",
       "alternateName": ["CHAN_YUKI 公式ホームページ", "CHAN_YU-KI 公式ホームページ"],
-      "url": "https://github.io"
+      "url": "https://snssaite-droid.github.io/My-web-site/"
     }
   ]
   </script>
@@ -69,7 +66,6 @@
       margin: 0;
       padding: 32px 16px;
       font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
-      /* ▼ 背景画像を CHANYUKI.jpg（スペースなし）に設定 ▼ */
       background-image: linear-gradient(rgba(15, 30, 22, 0.45), rgba(15, 30, 22, 0.65)), url('CHANYUKI.jpg');
       background-size: cover;
       background-position: center;
@@ -136,6 +132,15 @@
       font-weight: bold;
       letter-spacing: 0.04em;
     }
+    .badge-shorts {
+      background-color: #1e3c2f;
+      color: #ffffff;
+      font-size: 0.7em;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: bold;
+      letter-spacing: 0.04em;
+    }
     .video-wrapper {
       position: relative;
       width: 100%;
@@ -154,7 +159,7 @@
       height: 100%;
       border: 0;
     }
-    .recommend-grid {
+    .shorts-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 16px;
@@ -165,13 +170,35 @@
       padding: 10px;
       border: 1px solid #e0ede6;
     }
+    .shorts-wrapper {
+      position: relative;
+      width: 100%;
+      padding-bottom: 135%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+      background-color: #000000;
+    }
+    .shorts-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
     .video-caption {
-      font-size: 0.9em;
+      font-size: 0.88em;
       font-weight: bold;
       color: #1e3c2f;
       margin: 10px 4px 2px;
       line-height: 1.4;
       text-align: center;
+    }
+    .intro-section {
+      margin-bottom: 26px;
+      text-align: left;
     }
     .intro-text {
       font-size: 0.98em;
@@ -181,8 +208,6 @@
       color: #111111;
       padding: 24px 24px;
       border-radius: 14px;
-      margin-bottom: 26px;
-      text-align: left;
       border-left: 5px solid #2e8b57;
       word-break: auto-phrase;
       overflow-wrap: break-word;
@@ -212,6 +237,13 @@
       border-radius: 20px;
       line-height: 1.3;
     }
+    .links-section-title {
+      font-size: 0.92em;
+      font-weight: bold;
+      color: #2e5a44;
+      margin: 0 0 12px 0;
+      letter-spacing: 0.05em;
+    }
     .links-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -219,7 +251,10 @@
       margin-bottom: 14px;
     }
     .sub-btn {
-      display: block;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
       background-color: #2e5a44;
       color: #ffffff;
       text-decoration: none;
@@ -228,10 +263,11 @@
       border-radius: 12px;
       font-size: 0.95em;
       line-height: 1.4;
-      transition: background-color 0.3s;
+      transition: background-color 0.3s, transform 0.2s;
     }
     .sub-btn:hover {
       background-color: #1e3c2f;
+      transform: translateY(-1px);
     }
     .sns-grid {
       display: grid;
@@ -272,7 +308,10 @@
       flex-shrink: 0;
     }
     .youtube-btn {
-      display: block;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
       background-color: #ff0033;
       color: #ffffff;
       text-decoration: none;
@@ -282,10 +321,11 @@
       font-size: 1.1em;
       line-height: 1.4;
       box-shadow: 0 4px 12px rgba(255, 0, 51, 0.3);
-      transition: background-color 0.3s;
+      transition: background-color 0.3s, transform 0.2s;
     }
     .youtube-btn:hover {
       background-color: #cc0029;
+      transform: translateY(-1px);
     }
     footer {
       margin-top: 28px;
@@ -315,8 +355,11 @@
       .intro-text p {
         margin-bottom: 12px;
       }
-      .recommend-grid {
+      .shorts-grid {
         grid-template-columns: 1fr;
+      }
+      .shorts-wrapper {
+        padding-bottom: 150%;
       }
       .links-grid, .sns-grid {
         grid-template-columns: 1fr;
@@ -335,25 +378,6 @@
       <span class="keep-phrase">チャンユーキの</span><span class="keep-phrase">公式ホームページ</span>
     </h1>
 
-    <!-- ① 最新の動画 -->
+    <!-- ① 最新の通常動画（自動更新：UULF + ZENEkp9oSxTmxFcZIoj8Xw） -->
     <section class="video-section">
       <h2 class="section-title">
-        <span class="badge-new">NEW</span> 最新の動画
-      </h2>
-      <div class="video-wrapper">
-        <iframe src="https://youtube.com" title="チャンユーキ 最新の動画" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-      </div>
-    </section>
-
-    <!-- ② おすすめの動画 -->
-    <section class="video-section">
-      <h2 class="section-title">ピックアップ動画</h2>
-      <div class="recommend-grid">
-        <div class="video-card">
-          <div class="video-wrapper">
-            <iframe src="https://youtube.com" title="チャンユーキ ピックアップ動画1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-          </div>
-          <p class="video-caption">ピックアップ動画 ①</p>
-        </div>
-        <div class="video-card">
-          <div class="video-wrapper">
